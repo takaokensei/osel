@@ -146,3 +146,22 @@ def test_missing_metric_is_regression(make_eval) -> None:
     assert cmp.missing_in_current == ["token_f1"]
     regs = find_regressions(cmp)
     assert [r.metric for r in regs] == ["token_f1"]
+
+
+def test_binary_hint_describes_observed_scores(make_eval, tmp_path, capsys) -> None:
+    metrics = ["exact_match", "token_f1"]  # token_f1 is graded, but every score here is 0 or 1
+    a = _run(make_eval, REFS, "a", metrics=metrics)
+    b = _run(make_eval, _with_wrong(4), "b", metrics=metrics)
+    hint = (
+        "metric(s) 'exact_match', 'token_f1' only took the values 0 and 1 in these runs; "
+        "if they are pass/fail metrics, the bootstrap interval can be too narrow for small "
+        "samples. Consider --paired-method auto (exact interval; see docs/statistics.md)"
+    )
+    paths = [str(tmp_path / "a.json"), str(tmp_path / "b.json")]
+    save_run(a, paths[0])
+    save_run(b, paths[1])
+
+    assert main(["compare", *paths]) == 0
+    assert hint in capsys.readouterr().out
+    assert main(["compare", *paths, "--json"]) == 0
+    assert hint in json.loads(capsys.readouterr().out)["warnings"]

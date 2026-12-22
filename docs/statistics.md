@@ -74,7 +74,7 @@ With `--paired-method auto` (`compare_runs(..., paired_method="auto")` in Python
 
 Assumptions: examples are independent, with no clustered items and one prediction per example. A small sample still gives a wide interval, and osel still warns about it. This method has **not yet been independently reviewed**.
 
-The default is still `bootstrap`, so existing verdicts do not change. When a metric is pass/fail and the bootstrap is in use, `osel compare` adds a warning suggesting `--paired-method auto`. A future release may make `auto` the default. That change will be announced in the changelog first.
+The default is still `bootstrap`, so existing verdicts do not change. When every score of a metric is 0 or 1 in both runs and the bootstrap is in use, `osel compare` adds a warning suggesting `--paired-method auto`. A future release may make `auto` the default. That change will be announced in the changelog first.
 
 ## Checking multiple metrics
 

@@ -263,8 +263,9 @@ def compare_runs(
     warnings = _comparison_warnings(results, conf)
     if hint_binary:
         warnings.append(
-            f"metric(s) {', '.join(repr(m) for m in hint_binary)} are pass/fail (0/1); the bootstrap "
-            "interval can be too narrow for small samples. Consider --paired-method auto "
+            f"metric(s) {', '.join(repr(m) for m in hint_binary)} only took the values 0 and 1 "
+            "in these runs; if they are pass/fail metrics, the bootstrap interval can be too narrow "
+            "for small samples. Consider --paired-method auto "
             "(exact interval; see docs/statistics.md)"
         )
     return Comparison(
